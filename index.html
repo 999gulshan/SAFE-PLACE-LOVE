@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8"/>
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Our Safe Space</title>
+
+  <link rel="stylesheet" href="style.css"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="bg1"></div>
+<div class="bg2"></div>
+<div class="bg3"></div>
+
+<header>
+
+  <h1 id="mainTitle">
+    🌸 Our Safe Space
+  </h1>
+
+  <div class="top-buttons">
+
+    <button onclick="toggleDarkMode()">
+      🌙 Dark
+    </button>
+
+    <button onclick="toggleLanguage()">
+      🌏 KR / EN
+    </button>
+
+  </div>
+
+</header>
+
+<main>
+
+  <!-- Cute -->
+
+  <section class="card center">
+
+    <img
+      id="cuteAnimal"
+      class="cute-img"
+      src="https://w0.peakpx.com/wallpaper/657/309/HD-wallpaper-hamster-with-bow-cute-red-bow-white-hamster.jpg"
+    />
+
+    <h2 id="cuteAnimalText">
+      Your happiness ❤️
+    </h2>
+
+  </section>
+
+  <!-- Comfort -->
+
+  <section class="card">
+
+    <h2 id="safeTitle">
+      Your safety first ❤️
+    </h2>
+
+    <p id="safeMessage">
+      Healing takes time so don't take stress.
+    </p>
+
+    <button onclick="showComfortMessage()">
+      Your Comfort Is Here
+    </button>
+
+    <div id="comfortBox"></div>
+
+  </section>
+
+  <!-- Mood -->
+
+  <section class="card">
+
+    <h2 id="moodTitle">
+      📊 Mood
+    </h2>
+
+    <div class="moods">
+
+      <button onclick="saveMood('happy')">
+        😊
+      </button>
+
+      <button onclick="saveMood('sad')">
+        😢
+      </button>
+
+      <button onclick="saveMood('stress')">
+        😰
+      </button>
+
+      <button onclick="saveMood('love')">
+        ❤️
+      </button>
+
+    </div>
+
+    <div id="moodMessage"></div>
+
+  </section>
+
+  <!-- Journal -->
+
+  <section class="card">
+
+    <h2 id="journalTitle">
+      📝 Journal
+    </h2>
+
+    <textarea
+      id="journalInput"
+      placeholder="Write feelings..."
+    ></textarea>
+
+    <button onclick="saveJournal()">
+      Save
+    </button>
+
+    <div id="journalSupport"></div>
+
+    <div id="journalContainer"></div>
+
+  </section>
+
+  <!-- Todo -->
+
+  <section class="card">
+
+    <h2 id="todoTitle">
+      ✅ To Do
+    </h2>
+
+    <input
+      type="text"
+      id="todoInput"
+      placeholder="Write task..."
+    />
+
+    <button onclick="addTodo()">
+      Add Task
+    </button>
+
+    <div id="todoContainer"></div>
+
+  </section>
+
+  <!-- Voice -->
+
+  <section class="card">
+
+    <h2>
+      🎤 Voice Notes
+    </h2>
+
+    <button id="recordBtn">
+      🎙 Record
+    </button>
+
+    <button id="stopBtn">
+      ⏹ Stop
+    </button>
+
+    <div id="voiceNotesContainer"></div>
+
+  </section>
+
+  <!-- AI Chat -->
+
+  <section class="card">
+
+    <h2>
+      🧠 Comfort Chat
+    </h2>
+
+    <div id="chatBox"></div>
+
+    <input
+      type="text"
+      id="chatInput"
+      placeholder="Type feelings..."
+    />
+
+    <button onclick="sendMessage()">
+      Send
+    </button>
+
+  </section>
+
+  <!-- Relax -->
+
+  <section class="card">
+
+    <h2>
+      🎧 Relax Sounds
+    </h2>
+
+    <div class="sound-buttons">
+
+      <button onclick="playRelax('rain')">
+        Rain
+      </button>
+
+      <button onclick="playRelax('night')">
+        Night
+      </button>
+
+      <button onclick="playRelax('lofi')">
+        Birds
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Monkey -->
+
+  <section class="card center">
+
+    <h2>
+      🐵 Virtual Pet
+    </h2>
+
+    <img
+      id="petImage"
+      class="pet"
+      src="https://media1.tenor.com/m/GInmBLIFgKMAAAAC/fat-fat-monkey.gif"
+    />
+
+    <div class="pet-buttons">
+
+      <button onclick="feedPet()">
+        🍌 Feed
+      </button>
+
+      <button onclick="petPet()">
+        🕺 Dance
+      </button>
+
+    </div>
+
+    <div id="petMessage"></div>
+
+  </section>
+
+  <!-- Letters -->
+
+  <section class="card">
+
+    <h2>
+      💌 Open When
+    </h2>
+
+    <div class="letters">
+
+      <button onclick="openLetter('sad')">
+        Sad
+      </button>
+
+      <button onclick="openLetter('happy')">
+        Happy
+      </button>
+
+      <button onclick="openLetter('lonely')">
+        Lonely
+      </button>
+
+    </div>
+
+    <div id="letterBox"></div>
+
+  </section>
+
+  <!-- Sleep -->
+
+  <section class="card center">
+
+    <h2>
+      🌙 Sleep Mode
+    </h2>
+
+    <div class="sleep-container">
+
+      <div
+        class="water"
+        id="water"
+      ></div>
+
+      <div
+        class="sleep-percent"
+        id="sleepPercent"
+      >
+        0%
+      </div>
+
+    </div>
+
+    <button onclick="activateSleepMode()">
+      Start Sleep
+    </button>
+
+    <div id="sleepMessage"></div>
+
+    <button
+      id="afterSleepBtn"
+      onclick="showAfterSleepImage()"
+      style="display:none; width:100%; margin-top:16px;"
+    >
+      Open the Dream 🌙
+    </button>
+
+    <div
+      id="afterSleepImageWrap"
+      style="display:none; text-align:center; margin-top:16px;"
+    >
+      <img
+        id="afterSleepImage"
+        alt="After sleep surprise"
+        style="width:220px; border-radius:18px; margin-top:12px;"
+        src=""
+      />
+    </div>
+
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
